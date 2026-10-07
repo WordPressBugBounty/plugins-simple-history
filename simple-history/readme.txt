@@ -4,7 +4,7 @@ Contributors: eskapism, wpsimplehistory
 Donate link: https://simple-history.com/sponsor/?utm_source=wordpress_org&utm_medium=plugin_directory&utm_campaign=sponsorship&utm_content=readme_donate_link
 Tags: history, audit log, event log, user tracking, activity
 Tested up to: 7.1
-Stable tag: 5.34.0
+Stable tag: 5.35.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -64,13 +64,17 @@ _"I see three failed logins from an unfamiliar IP address overnight. Let me clic
 
 -   Privacy data export and user data erasure requests
 -   Privacy page changes
--   IP addresses anonymized by default — no cookies, no external fonts
+-   IP addresses are masked by default: the last part is removed before storing
+-   Sets no cookies and loads no external fonts
 -   WordPress AI plugin activity is logged without ever storing API keys or prompt content
 
 ### 🔌 Built-in Third-Party Plugin Support
 
 Simple History includes built-in logging for:
 
+-   **Two Factor** – Logins are logged when the two-factor code is accepted, with the method used, and wrong codes as failed logins
+-   **Wordfence** – Whether a login used two-factor authentication and which method, and wrong codes as failed logins
+-   **Kadence Security (formerly Solid Security)** – Wrong two-factor codes as failed logins
 -   **WordPress AI plugin** – Feature toggles, AI provider and model changes, and connector approval requests, grants, and revocations
 -   **Jetpack** – Module activations and deactivations
 -   **Advanced Custom Fields (ACF)** – Field group and field changes
@@ -81,6 +85,8 @@ Simple History includes built-in logging for:
 -   **Redirection** – Redirect and group changes, global settings
 -   **Duplicate Post** – Post and page cloning
 -   **Beaver Builder** – Layout, template, and settings saves
+
+Plugins that log to Simple History themselves include my [CMS Tree Page View](https://wordpress.org/plugins/cms-tree-page-view/) (page moves and new pages) and [Simple SEO](https://wordpress.org/plugins/simple-seo/) (SEO title and description changes, with before and after).
 
 Is your plugin missing? Plugin authors can add support using the [logging API](https://simple-history.com/docs/logging-api/?utm_source=wordpress_org&utm_medium=plugin_directory&utm_campaign=documentation&utm_content=readme_doc_logging_api).
 
@@ -217,14 +223,15 @@ Yes! You can **filter logs by username**, making it easy to track individual act
 
 GDPR compliance depends on **how you use the plugin** and how you handle collected data. WordPress guidelines prohibit plugins from making legal compliance claims, so you should review your site's data policies to ensure compliance.
 
-That said, Simple History follows **privacy-friendly practices**:
+What Simple History does by default:
 
--   ❌ No Google Fonts
--   ❌ No cookies
--   ❌ No local storage
--   ✅ IP addresses are anonymized by default
+-   ❌ Loads no Google Fonts
+-   ❌ Sets no cookies
+-   ❌ Keeps no data in the browser's local storage
+-   ✅ Masks IP addresses: the last part is removed before storing (192.168.1.x; IPv6 addresses keep only the first half)
+-   ✅ Looks up an IP address at ipinfo.io only when an administrator clicks it
 
-Since the plugin logs events (which may contain personal data), it's **your responsibility** to ensure GDPR compliance based on your site's usage.
+The log can contain personal data (called personal information in some laws), such as usernames, email addresses and masked IP addresses. A masked IP address can still be linked to a person through the rest of the log entry. Which privacy laws apply, and what they require, depends on your site, so mention the activity log in your privacy policy. Simple History adds suggested text for this under Settings → Privacy → Policy Guide.
 
 For more information, see our support page [GDPR and Privacy: How Your Data is Stored in Simple History](https://simple-history.com/support/gdpr-and-privacy/?utm_source=wordpress_org&utm_medium=plugin_directory&utm_campaign=documentation&utm_content=readme_doc_gdpr_support).
 
@@ -260,12 +267,40 @@ For more information, see our support page [GDPR and Privacy: How Your Data is S
 -   [Add a 5-star review so other users know it's good.](https://wordpress.org/support/plugin/simple-history/reviews/?filter=5)
 -   [Get the premium add-on for more features.](https://simple-history.com/add-ons/premium?utm_source=wordpress_org&utm_medium=plugin_directory&utm_campaign=documentation&utm_content=readme_doc_premium)
 
-> Experimental entries are gated behind the experimental features setting (Settings → Simple History → Experimental). Enable it to try them, then share feedback so we know what to ship for everyone.
+> Experimental entries are gated behind the "Experimental features" checkbox under Simple History → Settings. Tick it to try them, then share feedback so we know what to ship for everyone.
+
+### 5.35.0 (October 2026)
+
+This release is about logins and privacy. Logins with two-factor authentication are logged when the code is accepted, IP addresses in the log are only shown to administrators, and there is suggested text about the log for your privacy policy. The weekly email settings got simpler too.
+[Read more about it in the release post](https://simple-history.com/2026/simple-history-5-35-0-released/)
+
+**Added**
+
+-   Suggested privacy policy text for the activity log, under Settings → Privacy → Policy Guide.
+-   Support for the Two Factor plugin: logins are logged when the two-factor code is accepted, not when the password is entered, and show whether two-factor authentication was used.
+-   Logins on sites using Wordfence show whether two-factor authentication was used, and how: authenticator app, recovery code, passkey or remembered device.
+-   Experimental — Emails that WordPress fails to send are logged as errors, and a notice in the sidebar and email settings shows how many failed in the last 30 days.
+-   Experimental — WP-CLI events store the command, the server user and, for commands run over SSH, the masked IP address they came from. Nothing is shown in the log yet.
+
+**Changed**
+
+-   Weekly email settings have a "Site admin" checkbox that sends the email to the site's admin address and follows it when it changes, and adding more recipients no longer stops the email to the admin.
+-   IP addresses in the log are shown only to administrators. Editors and other roles that can read the log no longer see them in events, event details, exports or search. The secret RSS feed still shows them.
+-   IP addresses are described as masked instead of anonymized, since a masked address can still be linked to a person through the rest of the log entry.
+-   XML export events say what was exported (all content or a post type) and show the author, category, date and status filters used, also for past exports.
+-   Experimental — Role logger: removing capabilities from a role is a notice instead of a warning, and granting a capability that controls the site (such as `manage_options` or `install_plugins`), or creating a role with one, is now a warning.
+
+**Fixed**
+
+-   The IP address of people who comment is now masked like every other IP address in the log, and only administrators can see it. Earlier comment events keep the full address but are hidden from other roles.
+-   Core files check no longer reports official WordPress files in the site's language or in English as modified, such as a German `wp-config-sample.php` on a site installed in English.
+-   Image changes in event details, such as a new featured image, line up with the text changes above them.
+-   Event details are easier to read on phones: each label sits above its value, and image thumbnails fit inside their column.
+-   Wrong two-factor codes from the Two Factor, Kadence Security (formerly Solid Security) and Wordfence plugins are logged as failed logins.
 
 ### 5.34.0 (September 2026)
 
-Too many events in your log? The new compact view may come in handy then. And Premium users get an even more compact view with the new table view, for digging into your events. Also: the weekly email reaches you even if you forgot to add recipients. You can also hide the sidebar now, to give the log the full width of the page. And: more!
-[Read release post for info and screenshots](https://simple-history.com/2026/simple-history-5-34-0-released/)
+Too many events in your log to get an overview? The new _compact view_ may come in handy then. And Premium users get an even more compact view with the new _table view_, for digging into your events. There is also a new button that hides the sidebar, to give you full focus on the log with less distraction. [Read more about this and more in the release post →](https://simple-history.com/2026/simple-history-5-34-0-released/).
 
 **Added**
 

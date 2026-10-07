@@ -30,6 +30,7 @@ class Simple_History_Updates extends Service {
 		add_filter( 'simple_history/pluginlogger/plugin_updated_details/simple-history/5.32.0', [ $this, 'on_plugin_updated_details_5_32_0' ] );
 		add_filter( 'simple_history/pluginlogger/plugin_updated_details/simple-history/5.33.0', [ $this, 'on_plugin_updated_details_5_33_0' ] );
 		add_filter( 'simple_history/pluginlogger/plugin_updated_details/simple-history/5.34.0', [ $this, 'on_plugin_updated_details_5_34_0' ] );
+		add_filter( 'simple_history/pluginlogger/plugin_updated_details/simple-history/5.35.0', [ $this, 'on_plugin_updated_details_5_35_0' ] );
 
 
 		// To test the output of a specific version, you can enable it for any just recently updated plugin that is visible in the GUI.
@@ -408,6 +409,24 @@ class Simple_History_Updates extends Service {
 		];
 
 		$release_link = 'https://simple-history.com/2026/simple-history-5-34-0-released/';
+
+		return $this->format_new_features_list( '', $new_features, $release_link );
+	}
+
+	/**
+	 * Update details for version 5.35.0.
+	 *
+	 * @param array $extra_details Existing extra details.
+	 * @return string HTML with the highlights list.
+	 */
+	public function on_plugin_updated_details_5_35_0( $extra_details ) {
+		$new_features = [
+			__( 'Two-factor logins are now logged when the code is accepted, and show which method was used.', 'simple-history' ),
+			__( 'Editors can now read the log without seeing IP addresses. Only administrators see them.', 'simple-history' ),
+			__( 'It\'s now easier to choose who gets the weekly email. Tick "Site admin" and add as many others as you like.', 'simple-history' ),
+		];
+
+		$release_link = 'https://simple-history.com/2026/simple-history-5-35-0-released/';
 
 		return $this->format_new_features_list( '', $new_features, $release_link );
 	}
