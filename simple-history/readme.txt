@@ -3,8 +3,8 @@
 Contributors: eskapism, wpsimplehistory
 Donate link: https://simple-history.com/sponsor/?utm_source=wordpress_org&utm_medium=plugin_directory&utm_campaign=sponsorship&utm_content=readme_donate_link
 Tags: history, audit log, event log, user tracking, activity
-Tested up to: 7.1
-Stable tag: 5.38.0
+Tested up to: 7.2
+Stable tag: 5.39.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -268,6 +268,32 @@ For more information, see our support page [GDPR and Privacy: How Your Data is S
 -   [Get the premium add-on for more features.](https://simple-history.com/add-ons/premium?utm_source=wordpress_org&utm_medium=plugin_directory&utm_campaign=documentation&utm_content=readme_doc_premium)
 
 > Experimental entries are gated behind the "Experimental features" checkbox under Simple History → Settings. Tick it to try them, then share feedback so we know what to ship for everyone.
+
+### 5.39.0 (December 2026)
+
+A small release. Log files in the Local file channel are safer: the settings page checks if they can be downloaded from the web, and file names get a random suffix. Also fixes a loop of Premium alert emails and logging of Settings → Permalinks.
+[More in the release post](https://simple-history.com/2026/simple-history-5-39-0-released/)
+
+**Changed**
+
+-   Tested on WordPress 7.2.
+-   Posts of type `oembed_cache`, WordPress's hidden cache for embeds, are no longer logged. Together with Premium email alerts they could cause a loop of alert emails.
+-   Local file channel: log file names end with a random suffix, like `events-2026-12-18-0123456789abcdef.log`, so they can't be guessed. Use the `simple_history/file_channel/filename_suffix` filter to keep the old names.
+-   Event details show what an empty setting means, such as "Plain" for the permalink structure or "category (default)" for a permalink base.
+-   Experimental — Failed email events say which plugin or function sent the email, how it was sent and the error code. Email addresses, subjects and message text are still not stored.
+
+**Added**
+
+-   Changes to the "Random base" permalink setting in WordPress 7.2 are logged.
+-   Experimental — A warning when 1,000 or more emails are sent within an hour, with what sent them. Change the limit with the `simple_history/mail_volume/threshold` filter.
+
+**Fixed**
+
+-   Local file channel: the settings page checks if your log files can be downloaded from the web, and warns you if they can.
+-   Local file channel: missing `.htaccess` and `index.php` files are added back to the log folder.
+-   Changes made on Settings → Permalinks are logged again.
+-   Uploading a plugin or theme zip no longer logs the zip as a created and deleted attachment.
+-   Plugin auto-updates that WordPress rolls back now show why.
 
 ### 5.38.0 (December 2026)
 
