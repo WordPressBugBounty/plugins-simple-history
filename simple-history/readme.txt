@@ -4,7 +4,7 @@ Contributors: eskapism, wpsimplehistory
 Donate link: https://simple-history.com/sponsor/?utm_source=wordpress_org&utm_medium=plugin_directory&utm_campaign=sponsorship&utm_content=readme_donate_link
 Tags: history, audit log, event log, user tracking, activity
 Tested up to: 7.2
-Stable tag: 5.39.0
+Stable tag: 5.39.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -268,6 +268,31 @@ For more information, see our support page [GDPR and Privacy: How Your Data is S
 -   [Get the premium add-on for more features.](https://simple-history.com/add-ons/premium?utm_source=wordpress_org&utm_medium=plugin_directory&utm_campaign=documentation&utm_content=readme_doc_premium)
 
 > Experimental entries are gated behind the "Experimental features" checkbox under Simple History → Settings. Tick it to try them, then share feedback so we know what to ship for everyone.
+
+### 5.39.1 (December 2026)
+
+The event log loads much faster on sites with large activity logs, and many filters and searches are faster too. Also fixes stats on database servers that are not set to UTC.
+[Speed numbers and details in the release post](https://simple-history.com/2026/simple-history-5-39-1-released/)
+
+**Changed**
+
+-   Faster event log on sites with large logs: the default view's database query now takes 0.3 seconds with 98,500 events, down from 1.9.
+-   Faster filtering on message type or context, for example together with a date range, on sites where events hold a lot of text.
+-   Searching in event metadata takes about half the time on sites where events hold a lot of text.
+-   Faster History Insights page on sites where events hold a lot of text.
+
+**Fixed**
+
+-   Missing database tables, for example after a site was duplicated, not being recreated when you open the log.
+-   Settings, such as how many days events are kept, being reset when a missing database table is recreated.
+-   Stats and email reports counting the wrong events when the database server is not set to UTC.
+-   Failed logins in the detailed stats showing one IP address for all attempts with the same username.
+-   Similar events being grouped and counted wrongly when you filter a log with imported or backdated events.
+-   Pinned events not being shown first on sites that use SQLite.
+-   Successful logins missing from the detailed stats on sites that use SQLite.
+-   Database error when filtering the log on hosts that limit the size of database queries.
+-   Database error in the REST API when filtering on an empty or invalid list of users.
+-   Stats and the event log not working on databases that run in `ANSI_QUOTES` mode.
 
 ### 5.39.0 (December 2026)
 
